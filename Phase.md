@@ -12,10 +12,42 @@ The most basic phase you can define is this one:
 
 ```
 class MyPhase extends Phase {
-    name = 'MyPhase';
+    static id = 'MyPhase';
 }
 ```
-(please note this is TypeScript. If you want to use Vanilla JS, `MyPhase.prototype.name = MyPhase;` would be necessary.)
+_Please note this is TypeScript. If you want to use Vanilla JS, `MyPhase.id = MyPhase;` would be necessary._
 
 `Phase` class has three magic methods: `onStart`, `onAction` and `onEnd`.
 These methods are automatically called by LudumJS.
+
+## onStart
+
+This method is called when the phase starts.
+A phase starts when we call the methods `start` or `goToPhaseById` of the `Game` instance.
+
+`onStart` receives as argument whatever you pass to these methods: 
+
+```
+import { Game, Phase } from 'ludumjs/client';
+
+// Define "HelloPhase"
+class HelloPhase extends Phase {
+    static id = 'HelloPhase';
+
+    onStart(name) {
+        console.log(`Hello ${name}!`);
+    }
+}
+
+// Create an instance of LudumJS game
+const myGame = new Game(document.getElementById('my-game-container'));
+
+// Register HelloPhase
+myGame.registerPhase(HelloPhase);
+
+myGame.start('World'); // Go to first registered phase (prints "Hello World!")
+// The line below is the exact equivalent of the line above
+myGame.goToPhaseById('HelloPhase', 'World'); // Go directly to HelloPhase (prints "Hello World!")
+```
+
+
