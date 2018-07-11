@@ -71,8 +71,8 @@ For example, if you want to allow the "Pick a card" action only during the "Pick
 * `event`: the JS event corresponding to the click
 
 ```ts
-class HelloPhase extends Phase {
-    static id = 'HelloPhase';
+class PickPhase extends Phase {
+    static id = 'PickPhase';
 
     onAction({ action, event, target }) {
         // Do nothing if action is NOT the "pick a card" one
