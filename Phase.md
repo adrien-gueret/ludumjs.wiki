@@ -4,13 +4,13 @@ For example, if you want to create a card game, the "drawing phase" will make th
 
 In order to define a phase, LudumJS provides a `Phase` class:
 
-```
+```js
 import { Phase } from 'ludumjs/client';
 ```
 
 The most basic phase you can define is this one:
 
-```
+```ts
 class MyPhase extends Phase {
     static id = 'MyPhase';
 }
@@ -27,7 +27,7 @@ A phase starts when we call the methods `start` or `goToPhaseById` of the `Game`
 
 `onStart` receives as argument whatever you pass to these methods: 
 
-```
+```ts
 import { Game, Phase } from 'ludumjs/client';
 
 // Define "HelloPhase"
