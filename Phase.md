@@ -50,4 +50,40 @@ myGame.start('World'); // Go to first registered phase (prints "Hello World!")
 myGame.goToPhaseById('HelloPhase', 'World'); // Go directly to HelloPhase (prints "Hello World!")
 ```
 
+## onAction
 
+This method is called when a DOM element is clicked. If you include LudumJS CSS file (`ludumjs/ludumjs.css;`), do not forget that all DOM elements are **not** clickable by default: you'll need to manually enable them with the CSS rule `pointer-events: initial;`.  
+For example, if you want to allow the "Pick a card" action only during the "Pick a card" phase, something like this can be done:
+
+```html
+<section id="my-game-container">
+    <button data-action="pick">Pick a card</button>
+</section>
+```
+```css
+.pick-card-phase [data-action="pick"] { pointer-events: initial; }
+```
+
+`onAction` receives as parameter an object with three properties:
+
+* `action`: the value of the `data-action` attribute of the clicked element;
+* `target`: the clicked element
+* `event`: the JS event corresponding to the click
+
+```ts
+class HelloPhase extends Phase {
+    static id = 'HelloPhase';
+
+    onAction({ action, event, target }) {
+        // Do nothing if action is NOT the "pick a card" one
+        if (action !== 'pick') {
+            return;
+        }
+
+        console.log(event);    
+ 
+        target.disabled = true; // Disabled clicked button
+        this.game.pickCard(); // We admit this method exists on our custom Game class
+    }
+}
+```
