@@ -87,3 +87,22 @@ class PickCardPhase extends Phase {
     }
 }
 ```
+
+## onEnd
+
+This method is called on current phase when a new phase will start. It could be usefull when you want to clean some stuffs before leaving current phase, for example disable a counter:
+
+```ts
+class IntervalPhase extends Phase {
+    static id = 'IntervalPhase';
+    intervalTimer: number;
+
+    onStart(interval = 1000) {
+        this.intervalTimer = window.setInterval(() => console.log('Hello!'), interval);
+    }
+
+    onEnd() {
+        window.clearInterval(this.intervalTimer);
+    }
+}
+```
