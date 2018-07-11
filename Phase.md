@@ -15,7 +15,7 @@ class MyPhase extends Phase {
     name = 'MyPhase';
 }
 ```
-(please note this is TypeScript. If you want to use Vanilla JS, `MyPhase.name = MyPhase;` would be necessary.)
+(please note this is TypeScript. If you want to use Vanilla JS, `MyPhase.prototype.name = MyPhase;` would be necessary.)
 
 `Phase` class has three magic methods: `onStart`, `onAction` and `onEnd`.
 These methods are automatically called by LudumJS.
