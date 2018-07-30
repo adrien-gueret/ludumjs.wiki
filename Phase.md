@@ -1,4 +1,4 @@
-A phase represents a specific game state. During a phase, a player is allowed to do some stuffs, but can't do other stuffs.
+A phase represents a specific game state. During a phase, a player is allowed to do some stuff, but can't do other stuff.
 
 For example, if you want to create a card game, the "drawing phase" will make the player draw a card, but he won't be allowed to play a card.
 
@@ -90,7 +90,7 @@ class PickCardPhase extends Phase {
 
 ## onEnd
 
-This method is called on current phase when a new phase will start. It could be usefull when you want to clean some stuffs before leaving current phase, for example disable a counter:
+This method is called on current phase when a new phase will start. It could be usefull when you want to clean some things before leaving current phase, for example disable a counter:
 
 ```ts
 class IntervalPhase extends Phase {
