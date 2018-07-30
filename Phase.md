@@ -15,7 +15,7 @@ class MyPhase extends Phase {
     static id = 'MyPhase';
 }
 ```
-_Please note this is TypeScript. If you want to use Vanilla JS, `MyPhase.id = MyPhase;` would be necessary._
+_Please note this is TypeScript. If you want to use Vanilla JS, `MyPhase.id = 'MyPhase';` would be necessary._
 
 `Phase` class has three magic methods: `onStart`, `onAction` and `onEnd`.
 These methods are automatically called by LudumJS.
